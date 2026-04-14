@@ -7,7 +7,7 @@ On-chain two-party contracts with XLM bond enforcement. Both parties deposit a b
 | | |
 |---|---|
 | **Frontend** | `https://agreementseal.vercel.app` |
-| **Contract** | `https://stellar.expert/explorer/testnet/contract/CC5TPW7KMPIPRJZ4FU6WVCNRP2QRETXNJ5N5VIOS6YIPNCEEAA5C3UZY` |
+| **Contract** | `https://stellar.expert/explorer/testnet/contract/CBNP7KRAU7EGHW25DEQITQDD5F5J7X5VLY525QYDE6MMEUK4OMQ5PG33` |
 
 ## Agreement Lifecycle
 
@@ -23,6 +23,16 @@ PendingSignature → (Party B signs) → Active
                                (bond forfeited)
 ```
 
+## Why This Project Matters
+
+This project turns a familiar real-world workflow into a verifiable on-chain primitive on Stellar: transparent state transitions, user-authenticated actions, and deterministic outcomes.
+
+## Architecture
+
+- **Smart Contract Layer**: Soroban contract enforces business rules, authorization, and state transitions.
+- **Client Layer**: React + Vite frontend handles wallet UX, transaction composition, and real-time status views.
+- **Wallet/Auth Layer**: Freighter signs every state-changing action so operations are attributable and non-repudiable.
+- **Infra Layer**: Stellar Testnet + Soroban RPC for execution; Vercel for frontend hosting.
 ## Contract Functions
 
 ```rust
@@ -52,3 +62,6 @@ count() -> u64
 chmod +x scripts/deploy.sh && ./scripts/deploy.sh
 cd frontend && npm install && npm run dev
 ```
+
+
+
